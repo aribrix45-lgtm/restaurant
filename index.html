@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ÉLAN — Premium Restaurant</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@500;600;700&display=swap');
+
+:root{
+  --bg:#0b0b0a; --card:#151513; --gold:#c9a45c; --cream:#f4eee3;
+  --muted:#aaa69d; --line:rgba(255,255,255,.11);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--cream);font-family:'DM Sans',sans-serif;line-height:1.6}
+a{text-decoration:none;color:inherit}
+.container{width:min(1180px,92%);margin:auto}
+nav{position:absolute;top:0;left:0;width:100%;z-index:10;padding:25px 0}
+.navbar{display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:'Playfair Display';font-size:28px;letter-spacing:3px}
+.logo span{color:var(--gold)}
+.links{display:flex;gap:30px;font-size:14px;color:#ddd}
+.links a:hover{color:var(--gold)}
+.btn{display:inline-block;padding:13px 22px;border:1px solid var(--gold);color:var(--cream);font-size:13px;letter-spacing:1px;text-transform:uppercase;transition:.3s}
+.btn:hover{background:var(--gold);color:#111}
+.hero{min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden;
+background:linear-gradient(90deg,rgba(0,0,0,.82),rgba(0,0,0,.4)),url('https://images.unsplash.com/photo-1515003197210-e0cd71810b5f?auto=format&fit=crop&w=2000&q=85') center/cover}
+.hero-content{max-width:700px;padding-top:70px}
+.eyebrow{color:var(--gold);text-transform:uppercase;letter-spacing:4px;font-size:12px;margin-bottom:18px}
+h1{font:600 clamp(52px,8vw,92px)/.98 'Playfair Display';letter-spacing:-2px}
+.hero p{max-width:570px;color:#d0ccc3;margin:25px 0 32px;font-size:17px}
+.actions{display:flex;gap:14px;flex-wrap:wrap}
+section{padding:100px 0}
+.section-head{text-align:center;max-width:680px;margin:0 auto 50px}
+.section-head h2{font:600 46px 'Playfair Display';margin-bottom:12px}
+.section-head p{color:var(--muted)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.about-img{height:560px;background:url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1100&q=85') center/cover}
+.about-text h2{font:600 48px 'Playfair Display';margin:10px 0 20px}
+.about-text p{color:var(--muted);margin-bottom:18px}
+.signature{font-family:'Playfair Display';font-size:25px;color:var(--gold);margin-top:28px}
+.menu{background:#10100e}
+.menu-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.menu-item{padding:25px 0;border-bottom:1px solid var(--line)}
+.item-top{display:flex;justify-content:space-between;gap:20px}
+.item-name{font:500 22px 'Playfair Display'}
+.price{color:var(--gold);font-weight:600}
+.menu-item p{color:var(--muted);font-size:14px;margin-top:7px}
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.gallery div{height:300px;background-size:cover;background-position:center}
+.g1{background-image:url('https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=700&q=80')}
+.g2{background-image:url('https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=700&q=80')}
+.g3{background-image:url('https://images.unsplash.com/photo-1551183053-bf91a1d81141?auto=format&fit=crop&w=700&q=80')}
+.g4{background-image:url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=700&q=80')}
+.reserve{background:linear-gradient(90deg,rgba(11,11,10,.95),rgba(11,11,10,.65)),url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1800&q=80') center/cover}
+.form{max-width:850px;margin:auto;display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
+input,select,textarea{width:100%;background:rgba(255,255,255,.06);border:1px solid var(--line);padding:15px;color:white;font:inherit}
+textarea{grid-column:1/-1;min-height:110px}
+.form .btn{background:transparent;cursor:pointer}
+footer{border-top:1px solid var(--line);padding:40px 0;color:var(--muted)}
+.footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.mobile{display:none}
+@media(max-width:760px){
+ .links,.nav-btn{display:none}.mobile{display:block}
+ .about-grid,.menu-grid{grid-template-columns:1fr}
+ .about-img{height:400px}
+ .gallery{grid-template-columns:1fr 1fr}.gallery div{height:220px}
+ .form{grid-template-columns:1fr}textarea{grid-column:auto}
+ section{padding:75px 0}
+}
+</style>
+</head>
+<body>
+
+<nav>
+ <div class="container navbar">
+  <a class="logo" href="#">É<span>LAN</span></a>
+  <div class="links">
+   <a href="#about">About</a><a href="#menu">Menu</a><a href="#gallery">Gallery</a><a href="#reserve">Reservations</a>
+  </div>
+  <a class="btn nav-btn" href="#reserve">Book a Table</a>
+  <span class="mobile">☰</span>
+ </div>
+</nav>
+
+<header class="hero">
+ <div class="container hero-content">
+  <div class="eyebrow">Fine Dining • Since 1998</div>
+  <h1>An unforgettable<br>taste of elegance.</h1>
+  <p>Seasonal ingredients, thoughtful technique, and timeless hospitality come together in an intimate dining experience.</p>
+  <div class="actions">
+   <a class="btn" href="#reserve">Reserve Your Table</a>
+   <a class="btn" href="#menu">Explore Menu</a>
+  </div>
+ </div>
+</header>
+
+<section id="about">
+ <div class="container about-grid">
+  <div class="about-img"></div>
+  <div class="about-text">
+   <div class="eyebrow">Our Story</div>
+   <h2>Where every plate tells a story.</h2>
+   <p>ÉLAN is a celebration of modern cuisine rooted in classic culinary traditions. Our chefs work closely with local farmers and artisans to create dishes that follow the rhythm of the seasons.</p>
+   <p>From the first welcome to the final course, every detail is designed to make your evening memorable.</p>
+   <div class="signature">— Chef Adrian Laurent</div>
+  </div>
+ </div>
+</section>
+
+<section id="menu" class="menu">
+ <div class="container">
+  <div class="section-head">
+   <div class="eyebrow">Curated Selection</div>
+   <h2>The ÉLAN Menu</h2>
+   <p>A refined selection of our signature dishes, prepared fresh every evening.</p>
+  </div>
+  <div class="menu-grid">
+   <div>
+    <div class="menu-item"><div class="item-top"><span class="item-name">Truffle Velouté</span><span class="price">₹895</span></div><p>Wild mushroom, black truffle, aged parmesan, chive oil.</p></div>
+    <div class="menu-item"><div class="item-top"><span class="item-name">Burrata & Heirloom Tomato</span><span class="price">₹795</span></div><p>Fresh burrata, basil, heritage tomatoes, balsamic pearls.</p></div>
+    <div class="menu-item"><div class="item-top"><span class="item-name">Saffron Risotto</span><span class="price">₹1,195</span></div><p>Carnaroli rice, saffron, parmesan, roasted asparagus.</p></div>
+   </div>
+   <div>
+    <div class="menu-item"><div class="item-top"><span class="item-name">Herb-Crusted Sea Bass</span><span class="price">₹1,495</span></div><p>Seasonal vegetables, lemon beurre blanc, dill.</p></div>
+    <div class="menu-item"><div class="item-top"><span class="item-name">Charcoal Grilled Tenderloin</span><span class="price">₹1,895</span></div><p>Prime beef, truffle jus, pommes purée, baby greens.</p></div>
+    <div class="menu-item"><div class="item-top"><span class="item-name">Dark Chocolate Entremet</span><span class="price">₹695</span></div><p>72% chocolate, hazelnut praline, vanilla crème.</p></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="gallery">
+ <div class="container">
+  <div class="section-head"><div class="eyebrow">A Glimpse</div><h2>The ÉLAN Experience</h2></div>
+  <div class="gallery"><div class="g1"></div><div class="g2"></div><div class="g3"></div><div class="g4"></div></div>
+ </div>
+</section>
+
+<section id="reserve" class="reserve">
+ <div class="container">
+  <div class="section-head"><div class="eyebrow">Reservations</div><h2>Make your evening extraordinary.</h2><p>Reserve your table and let us take care of the rest.</p></div>
+  <form class="form" onsubmit="book(event)">
+   <input id="name" required placeholder="Your Name">
+   <input id="phone" required placeholder="Phone Number">
+   <input id="date" required type="date">
+   <select id="guests" required><option value="">Guests</option><option>2 Guests</option><option>3 Guests</option><option>4 Guests</option><option>5 Guests</option><option>6+ Guests</option></select>
+   <select id="time" required><option value="">Preferred Time</option><option>6:30 PM</option><option>7:30 PM</option><option>8:30 PM</option><option>9:30 PM</option></select>
+   <textarea id="note" placeholder="Special request (optional)"></textarea>
+   <button class="btn" type="submit">Request Reservation</button>
+  </form>
+ </div>
+</section>
+
+<footer>
+ <div class="container footer">
+  <div><strong class="logo">É<span>LAN</span></strong><br>Fine dining, beautifully considered.</div>
+  <div>123 Luxury Avenue, New Delhi • +91 98765 43210</div>
+  <div>© 2026 ÉLAN Restaurant</div>
+ </div>
+</footer>
+
+<script>
+function book(e){
+ e.preventDefault();
+ const name=document.getElementById('name').value;
+ alert(`Thank you, ${name}! Your reservation request has been received. We will contact you shortly.`);
+ e.target.reset();
+}
+</script>
+</body>
+</html>
